@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UP!</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot" id="dot"></span><strong>UP<b>!</b></strong><span class="mut" id="st"></span></div>
+  <div class="ctl">
+    <div class="vsw" id="vsw" role="tablist">
+      <button type="button" class="vbtn on" data-v="day" data-t="vDay">Day</button>
+      <button type="button" class="vbtn" data-v="week" data-t="vWeek">Week</button>
+      <button type="button" class="vbtn" data-v="month" data-t="vMonth">Month</button>
+    </div>
+    <input type="date" id="pick">
+    <button id="b-td" class="btn" data-t="today">Today</button>
+    <button id="b-pa" class="btn" data-t="pause">Pause 1 h</button>
+    <label class="chk"><input type="checkbox" id="c-as"><span data-t="auto">Start with Windows</span></label>
+    <button id="b-aw" class="btn" data-t="aw">Import from ActivityWatch</button>
+    <a class="btn" href="/api/export.csv">CSV</a>
+    <button id="b-lg" class="btn acc">EN</button>
+  </div>
+</header>
+<div id="msg" class="msg" hidden></div>
+<main class="grid">
+  <section class="card s2 sbar-card">
+    <form id="sform" class="sform" autocomplete="off">
+      <input type="search" id="sq" class="sinp" placeholder="Search history (e.g. youtube, &quot;weekly report&quot;)…" aria-label="Search history">
+      <button type="submit" class="btn acc" id="sbtn" data-t="search">Search</button>
+    </form>
+  </section>
+  <section id="sres" class="card s2" hidden></section>
+  <section class="card s2 day-card"><h2 data-t="cur">Current</h2><div id="cur"></div></section>
+  <section class="card s2 day-card"><div class="rh"><h2 data-t="grp">Groups</h2><span class="mut" id="dlbl"></span></div><div id="gbar" class="sbar"></div><div id="gleg" class="leg"></div></section>
+  <section class="card s2 day-card"><div class="rh"><h2 data-t="tl">Timeline (05:00 → 05:00)</h2><span class="mut" id="clk"></span></div><div id="tl" class="tl"></div><div class="tks"><span>05:00</span><span>09:00</span><span>13:00</span><span>17:00</span><span>21:00</span><span>01:00</span><span>05:00</span></div></section>
+  <section class="card day-card"><div class="rh"><h2 data-t="apps">Top Apps</h2><span class="mut" data-t="clkapp">Click to categorize</span></div><ul id="apps" class="lst"></ul></section>
+  <section class="card day-card"><h2 data-t="cats">Categories</h2><ul id="cats" class="lst"></ul></section>
+  <section class="card s2 day-card"><div class="rh"><h2 data-t="topTitles">Top titles</h2><span class="mut" data-t="clktitle">Click to search</span></div><ul id="titles" class="lst tlst"></ul></section>
+  <section class="card s2 per-card" hidden>
+    <div class="phdr">
+      <div class="pnav">
+        <button type="button" id="p-prev" class="pbtn" aria-label="Previous">‹</button>
+        <span id="p-lbl" class="plbl"></span>
+        <span id="p-rng" class="prng"></span>
+        <button type="button" id="p-next" class="pbtn" aria-label="Next">›</button>
+      </div>
+      <div id="p-busy" class="pbusy"></div>
+    </div>
+    <div class="pkpi">
+      <div class="pk-main"><span id="p-tot" class="pbig"></span><span id="p-chg" class="pdelta"></span></div>
+      <div class="pk-sub"><span id="p-avg"></span><span id="p-dmeta"></span></div>
+    </div>
+  </section>
+  <section class="card s2 per-card" hidden>
+    <div class="rh"><h2 data-t="grp">Groups</h2><span class="mut" id="p-gvs"></span></div>
+    <div id="p-gbar" class="sbar"></div>
+    <div id="p-grows" class="pgrows"></div>
+  </section>
+  <section class="card s2 per-card" hidden>
+    <div class="rh"><h2 data-t="pDays">Daily breakdown</h2><span class="mut" data-t="clkbar">Click a bar to view day</span></div>
+    <div id="p-bars" class="pbars"></div>
+  </section>
+  <section class="card per-card" hidden><h2 data-t="apps">Top Apps</h2><ul id="p-apps" class="lst"></ul></section>
+  <section class="card per-card" hidden><h2 data-t="cats">Categories</h2><ul id="p-cats" class="lst"></ul></section>
+  <section class="card s2"><div class="rh"><h2 data-t="d14">Last 14 Days</h2><span class="mut" data-t="clkbar">Click a bar to view day</span></div><div id="d14" class="b14"></div></section>
+  <section class="card s2"><div class="rh"><h2 data-t="uncat">Uncategorized (30d)</h2><span class="mut" id="upct"></span></div><ul id="uncat" class="lst ulst"></ul></section>
+  <section class="card s2"><details id="rdet" class="rdet"><summary class="rsum"><span data-t="rules">My rules</span><span class="mut" id="rcnt"></span></summary><ul id="rules" class="lst rlst"></ul></details></section>
+</main>
+<div id="tltip" class="tltip" role="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
